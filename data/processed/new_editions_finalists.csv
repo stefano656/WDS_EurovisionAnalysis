@@ -1,0 +1,77 @@
+year,to_country_id,to_country,performer,song,running_final,place_final,points_final,points_tele_final,points_jury_final,bpm,tone
+2024,ch,Switzerland,Nemo,The Code,21,1,591,226,365,160,F minor
+2024,hr,Croatia,Baby Lasagna,Rim Tim Tagi Dim,23,2,547,337,210,128,A major
+2024,ua,Ukraine,alyona alyona & Jerry Heil,Teresa & Maria,2,3,453,307,146,114,G minor
+2024,fr,France,Slimane,Mon amour,25,4,445,227,218,142,B minor
+2024,il,Israel,Eden Golan,Hurricane,6,5,375,323,52,87,E minor
+2024,ie,Ireland,Bambie Thug,Doomsday Blue,10,6,278,136,142,130,Bb minor
+2024,it,Italy,Angelina Mango,La noia,15,7,268,104,164,112,D minor
+2024,am,Armenia,Ladaniva,Jako,19,8,183,82,101,133,G major
+2024,se,Sweden,Marcus & Martinus,Unforgettable,1,9,174,49,125,117,C# minor
+2024,pt,Portugal,Iolanda,Grito,18,10,152,13,139,152,Eb minor
+2024,gr,Greece,Marina Satti,Zari,12,11,126,85,41,102,C major
+2024,de,Germany,Isaak,Always on the Run,3,12,117,18,99,110,Bb minor
+2024,lu,Luxembourg,Tali,Fighter,4,13,103,20,83,94,F# minor
+2024,lt,Lithuania,Silvester Belt,Luktelk,7,14,90,58,32,140,B minor
+2024,cy,Cyprus,Silia Kapsis,Liar,20,15,78,44,34,100,Bb minor
+2024,lv,Latvia,Dons,Hollow,11,16,64,28,36,148,C# minor
+2024,rs,Serbia,Teya Dora,Ramonda,16,17,54,32,22,85,A minor
+2024,gb,United Kingdom,Olly Alexander,Dizzy,13,18,46,0,46,126,C minor
+2024,fi,Finland,Windows95man,No Rules!,17,19,38,31,7,160,B minor
+2024,ee,Estonia,5miinust & Puuluup,(nendest) narkootikumidest ei tea me (küll) midagi,9,20,37,33,4,145,D major
+2024,ge,Georgia,Nutsa Buzaladze,Firefighter,24,21,34,19,15,115,E minor
+2024,es,Spain,Nebulossa,Zorra,8,22,30,11,19,130,A minor
+2024,si,Slovenia,Raiven,Veronika,22,23,27,12,15,135,F minor
+2024,at,Austria,Kaleen,We Will Rave,26,24,24,5,19,140,Ab major
+2024,no,Norway,Gåte,Ulveham,14,25,16,4,12,130,B minor
+2025,at,Austria,JJ,Wasted Love,9,1,436,178,258,133,C# minor
+2025,il,Israel,Yuval Raphael,New Day Will Rise,4,2,357,297,60,158,G minor
+2025,ee,Estonia,Tommy Cash,Espresso macchiato,3,3,356,258,98,120,B minor
+2025,se,Sweden,KAJ,Bara bada bastu,23,4,321,195,126,106,A minor
+2025,it,Italy,Lucio Corsi,Volevo essere un duro,14,5,256,97,159,79,E major
+2025,gr,Greece,Klavdia,Asteromáta,17,6,231,126,105,122,C# minor
+2025,fr,France,Louane,Maman,24,7,230,50,180,88,G minor
+2025,al,Albania,Shkodra Elektronike,Zjerm,26,8,218,173,45,95,C minor
+2025,ua,Ukraine,Ziferblat,Bird of Pray,7,9,218,158,60,134,F# minor
+2025,ch,Switzerland,Zoë Më,Voyage,19,10,214,0,214,170,C minor
+2025,fi,Finland,Erika Vikman,Ich komme,13,11,196,108,88,147,G major
+2025,nl,Netherlands,Claude,C'est La Vie,12,12,175,42,133,124,A major
+2025,lv,Latvia,Tautumeitas,Bur man laimi,11,13,158,42,116,140,A major
+2025,pl,Poland,Justyna Steczkowska,Gaja,15,14,156,139,17,116,A minor
+2025,de,Germany,Abor & Tynna,Baller,16,15,151,74,77,138,C minor
+2025,lt,Lithuania,Katarsis,Tavo akys,5,16,96,62,34,110,A minor
+2025,mt,Malta,Miriana Conte,Serving,20,17,91,8,83,122,E minor
+2025,no,Norway,Kyle Alessandro,Lighter,1,18,89,67,22,105,D minor
+2025,gb,United Kingdom,Remember Monday,What The Hell Just Happened?,8,19,88,0,88,136,G major
+2025,am,Armenia,Parg,Survivor,18,20,72,30,42,132,D minor
+2025,pt,Portugal,Napa,Deslocado,21,21,50,13,37,76,F# major
+2025,lu,Luxembourg,Laura Thorn,La poupée monte le son,2,22,47,24,23,132,G major
+2025,dk,Denmark,Sissal,Hallucination,22,23,47,2,45,140,F# minor
+2025,es,Spain,Melody,Esa diva,6,24,37,10,27,127,F# major
+2025,is,Iceland,Væb,Róa,10,25,33,33,0,140,Ab major
+2025,sm,San Marino,Gabry Ponte,Tutta l'Italia,25,26,27,18,9,128,F# major
+2026,bg,Bulgaria,Dara,Bangaranga,12,1,516,312,204,136,C# major
+2026,il,Israel,Noam Bettan,Michelle,3,2,343,220,123,115,Eb minor
+2026,ro,Romania,Alexandra Căpitănescu,Choke Me,24,3,296,232,64,125,Eb minor
+2026,au,Australia,Delta Goodrem,Eclipse,8,4,287,122,165,136,D minor
+2026,it,Italy,Sal Da Vinci,Per sempre sì,22,5,281,147,134,123,C minor
+2026,fi,Finland,Linda Lampenius & Pete Parkkonen,Liekinheitin,17,6,279,138,141,143,G minor
+2026,dk,Denmark,Søren Torpegaard Lund,Før vi går hjem,1,7,243,78,165,130,C minor
+2026,md,Moldova,Satoshi,"Viva, Moldova",16,8,226,183,43,135,A minor
+2026,ua,Ukraine,Leléka,Ridnym,7,9,221,167,54,120,E major
+2026,gr,Greece,Akylas,Ferto,6,10,220,147,73,150,Eb minor
+2026,fr,France,Monroe,Regarde,15,11,158,14,144,94,C minor
+2026,pl,Poland,Alicja,Pray,18,12,150,17,133,125,C minor
+2026,al,Albania,Alis,Nân,5,13,145,85,60,111,C minor
+2026,no,Norway,Jonas Lovv,Ya ya ya,23,14,134,19,115,130,Bb minor
+2026,hr,Croatia,Lelek,Andromeda,13,15,124,71,53,115,Eb minor
+2026,cz,Czechia,Daniel Žižka,Crossroads,11,16,113,9,104,67,G major
+2026,rs,Serbia,Lavina,Kraj mene,9,17,90,52,38,79,G# minor
+2026,mt,Malta,Aidan,Bella,10,18,89,8,81,77,Eb minor
+2026,cy,Cyprus,Antigoni,Jalla,21,19,75,34,41,120,C# minor
+2026,se,Sweden,Felicia,My System,20,20,51,16,35,143,Ab major
+2026,be,Belgium,Essyla,Dancing on the Ice,4,21,36,0,36,120,D major
+2026,lt,Lithuania,Lion Ceccah,Sólo quiero más,19,22,22,12,10,125,C# minor
+2026,de,Germany,Sarah Engels,Fire,2,23,12,0,12,115,Eb minor
+2026,at,Austria,Cosmó,Tanzschein,25,24,6,5,1,130,C minor
+2026,gb,United Kingdom,Look Mum No Computer,"Eins, Zwei, Drei",14,25,1,0,1,125,B minor
