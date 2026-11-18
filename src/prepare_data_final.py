@@ -1,7 +1,7 @@
 """Week 1 – build the analysis dataset: eligible voter->recipient pairs (finals only) with SEVERAL
 proximity measures, plus the winners/finalists tables for the winning-songs extension.
 
-Run from the repo root:  python src/prepare_data.py
+Run from the repo root:  python src/prepare_data_final.py
 Requires: pandas, numpy, geopandas (pulls in shapely + pyproj)   ->  pip install geopandas
 Sources (record the download date in the README!):
   * Spijkervet Eurovision dataset, GitHub releases (votes.csv, contestants.csv): editions 1956-2023
