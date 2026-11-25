@@ -16,7 +16,6 @@ Proximity measures computed for every eligible voter->recipient pair (same pair 
   1. distance_km           capital-to-capital great-circle distance (Haversine)
   2. shared_border         1 if the two countries share a land border, else 0
   3. centroid_distance_km  great-circle distance between the centroids of the country polygons
-  4. same_subregion        (optional) 1 if both countries are in the same Natural Earth sub-region
 
 Outputs in data/processed/:
   pairs_final.csv, capitals_used.csv, centroids_used.csv, borders_used.csv,
@@ -224,7 +223,6 @@ f["centroid_distance_km"] = haversine(f.clat1, f.clon1, f.clat2, f.clon2)
 f = f.drop(columns=["lat1", "lon1", "lat2", "lon2", "clat1", "clon1", "clat2", "clon2"])
 # 2. shared land border, 4. same sub-region (optional)
 f["shared_border"] = [int(frozenset(p) in BORDERS) for p in zip(f.from_country_id, f.to_country_id)]
-f["same_subregion"] = (f.from_country_id.map(SUBREG) == f.to_country_id.map(SUBREG)).astype(int)
 
 # scoring regime (raw points are not comparable across regimes): before 1975 various systems, 1975-2015 12-point
 # scale with a single combined result, from 2016 jury and televote award separate points
@@ -235,7 +233,7 @@ f["points_share"] = f.total_points / f.groupby(["year", "from_country_id"]).tota
 f["points_z"] = f.groupby("year").total_points.transform(lambda s: (s - s.mean()) / s.std())
 
 # --- sanity checks ---
-for col in ["distance_km", "centroid_distance_km", "shared_border", "same_subregion"]:
+for col in ["distance_km", "centroid_distance_km", "shared_border"]:
     assert f[col].notna().all(), f"missing values in {col}"   # identical pair set for every measure
 assert not f.duplicated(["year", "from_country_id", "to_country_id"]).any()
 for y, g in f.groupby("year"):                                  # full grid: voters x finalists - finalists that also vote
