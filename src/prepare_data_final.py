@@ -221,7 +221,7 @@ f["clat1"], f["clon1"] = zip(*f.from_country_id.map(CEN))
 f["clat2"], f["clon2"] = zip(*f.to_country_id.map(CEN))
 f["centroid_distance_km"] = haversine(f.clat1, f.clon1, f.clat2, f.clon2)
 f = f.drop(columns=["lat1", "lon1", "lat2", "lon2", "clat1", "clon1", "clat2", "clon2"])
-# 2. shared land border, 4. same sub-region (optional)
+# 2. shared land border
 f["shared_border"] = [int(frozenset(p) in BORDERS) for p in zip(f.from_country_id, f.to_country_id)]
 
 # scoring regime (raw points are not comparable across regimes): before 1975 various systems, 1975-2015 12-point

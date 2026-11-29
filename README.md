@@ -4,7 +4,7 @@ Analysis of geographical proximity and voting patterns in the Eurovision Song Co
 
 **Research question:** To what extent is geographical proximity associated with voting patterns in the Eurovision Song Contest?
 
-Proximity is measured in several ways (capital-to-capital distance, centroid distance, shared land border and, optionally, same sub-region) and the results are compared across measures. A short descriptive analysis of the winning songs is included as an extension. All findings are associations, not causal effects.
+Proximity is measured in three ways (capital-to-capital distance, centroid distance and shared land border) and the results are compared across measures. Two extensions are included: a short descriptive analysis of the winning songs (notebook 01) and an analysis of whether scores changed after major political events such as Brexit, the 2022 invasion of Ukraine and October 2023 (notebook 03). All findings are associations, not causal effects.
 
 ## Repository structure
 
@@ -15,10 +15,12 @@ WDS_EurovisionAnalysis/
 │   └── processed/    # analysis datasets built by src/prepare_data_final.py (committed)
 ├── figures/          # figures saved by the notebooks
 ├── notebooks/
-│   └── 01_data_exploration_final.ipynb   # Week 1: data inspection and validation
+│   ├── 01_data_exploration.ipynb         # Week 1: data inspection and validation
+│   ├── 02_geographical_analysis.ipynb    # Week 2: geographical proximity and voting
+│   └── 03_event_analysis.ipynb           # Extension: scores after major political events
 ├── src/
 │   └── prepare_data_final.py             # downloads the sources and builds data/processed/
-├── archive/          # earlier drafts of the notebook and the preparation script (not used)
+├── archive/          # earlier drafts of the notebooks and the preparation script (not used)
 ├── requirements.txt
 └── README.md
 ```
@@ -28,10 +30,10 @@ WDS_EurovisionAnalysis/
 ```bash
 pip install -r requirements.txt
 python src/prepare_data_final.py      # optional: data/processed/ is already committed
-jupyter notebook notebooks/01_data_exploration_final.ipynb
+jupyter notebook notebooks/            # then run 01, 02 and 03 in order
 ```
 
-The notebook can be run from the repository root or from `notebooks/`. If the processed files are missing or were built by an older version of the script, the notebook runs `src/prepare_data_final.py` itself. In Google Colab the notebook clones this repository automatically.
+The notebooks can be run from the repository root or from `notebooks/`. If the processed files are missing, each notebook runs `src/prepare_data_final.py` itself (notebook 01 also rebuilds them when they were produced by an older version of the script). In Google Colab the notebooks clone this repository automatically.
 
 ## Data sources
 
@@ -47,11 +49,13 @@ All sources are public. Natural Earth is public domain; check the licence of the
 
 | File | Content |
 |---|---|
-| `pairs_final.csv` | One row per eligible voter → finalist pair in each Grand Final (38,781 rows, 1957–2026), including zero-point pairs; columns `distance_km`, `centroid_distance_km`, `shared_border`, `same_subregion`, `regime`, `points_share`, `points_z` |
+| `pairs_final.csv` | One row per eligible voter → finalist pair in each Grand Final (38,781 rows, 1957–2026), including zero-point pairs; columns `distance_km`, `centroid_distance_km`, `shared_border`, `regime`, `points_share`, `points_z` |
 | `finalists_features.csv` | One row per finalist of each edition, with geography-related features (share of points from bordering countries, mean voter distance, …) |
 | `winners.csv` | The finalists with `place_final == 1` (72 rows: no contest in 2020, four joint winners in 1969) |
 | `capitals_used.csv`, `centroids_used.csv`, `borders_used.csv` | The coordinates and borders actually used, for auditing |
 | `new_editions_votes.csv`, `new_editions_finalists.csv` | The appended 2024–2026 finals, for auditing |
+| `week2_main_results.csv`, `week2_robustness_table.csv` | Main estimates and robustness table written by notebook 02 |
+| `event_analysis_summary.csv` | Summary of the event analyses written by notebook 03 |
 
 ## Methodological decisions
 
@@ -63,7 +67,8 @@ All sources are public. Natural Earth is public domain; check the licence of the
   1. `distance_km`: Haversine distance between capitals (Natural Earth "Admin-0 capital").
   2. `centroid_distance_km`: distance between polygon centroids computed in an equal-area projection (EPSG:6933), using mainland polygons only (polygons within 500 km of the largest one).
   3. `shared_border`: 1 if the mainland polygons are within 1 km of each other. Spain–Morocco counts as bordering (Ceuta and Melilla); sea neighbours such as Greece–Cyprus do not.
-  4. `same_subregion` (optional): same Natural Earth sub-region.
+
+  The Natural Earth sub-region of each country is kept in `centroids_used.csv` (column `subregion`) and is used only to order countries in the notebook 02 heatmap, not as a proximity measure.
 - **Scoring regimes:** `regime` is 1957–1974, 1975–2015 and 2016+ (separate jury and televote points, available only from 2016).
 
 ## Known limitations

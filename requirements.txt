@@ -3,4 +3,6 @@ numpy>=1.24
 matplotlib>=3.7
 scipy>=1.10
 geopandas>=0.14
+statsmodels>=0.14
+networkx>=3.0
 jupyter
