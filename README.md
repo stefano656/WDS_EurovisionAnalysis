@@ -4,7 +4,16 @@ Analysis of geographical proximity and voting patterns in the Eurovision Song Co
 
 **Research question:** To what extent is geographical proximity associated with voting patterns in the Eurovision Song Contest?
 
-Proximity is measured in three ways (capital-to-capital distance, centroid distance and shared land border) and the results are compared across measures. Two extensions are included: a short descriptive analysis of the winning songs (notebook 01) and an analysis of whether scores changed after major political events such as Brexit, the 2022 invasion of Ukraine and October 2023 (notebook 03). All findings are associations, not causal effects.
+Proximity is measured in three ways (capital-to-capital distance, centroid distance and shared land border) and the results are compared across measures. Notebook 03 extends the analysis to political events (Brexit, the 2022 invasion of Ukraine, October 2023) and to events that changed who votes or how (conflicts between participants, rule changes, EU enlargement and emigration, the break-up of Yugoslavia). A short descriptive look at the winning songs is included in notebook 01. All findings are associations, not causal effects.
+
+## Main findings
+
+- Closer countries give each other a larger share of their points under all three proximity measures: doubling the distance is associated with about 1.6 percentage points less of a voter's points, and bordering countries receive about 3.1 pp more (two-way fixed-effects model, notebook 02).
+- The result holds across scoring regimes and robustness checks. Most of the border effect is general closeness, and the association is about twice as strong in the televote as in the jury vote.
+- It is concentrated in a few strong regional relationships (Greece–Cyprus, Romania–Moldova, the Baltic, Nordic and former-Yugoslav countries), and countries that vote alike are close to each other.
+- The introduction of televoting (1998) strengthened the role of geography, bloc voting and diaspora voting. Among the political events, only Israel's televote increase after October 2023 passes all the checks of notebook 03.
+
+Each notebook ends with a conclusions section with the full results and limitations.
 
 ## Repository structure
 
@@ -13,11 +22,11 @@ WDS_EurovisionAnalysis/
 ├── data/
 │   ├── raw/          # downloaded source files (not committed, see .gitignore)
 │   └── processed/    # analysis datasets built by src/prepare_data_final.py (committed)
-├── figures/          # figures saved by the notebooks
+├── figures/          # figures saved by the notebooks (prefix = notebook number)
 ├── notebooks/
 │   ├── 01_data_exploration.ipynb         # Data inspection and validation
 │   ├── 02_geographical_analysis.ipynb    # Geographical proximity and voting
-│   └── 03_event_analysis.ipynb           # Extension: scores after major political events
+│   └── 03_event_analysis.ipynb           # Political events, voting rules and geography
 ├── src/
 │   └── prepare_data_final.py             # downloads the sources and builds data/processed/
 ├── requirements.txt
@@ -32,7 +41,7 @@ python src/prepare_data_final.py      # optional: data/processed/ is already com
 jupyter notebook notebooks/            # then run 01, 02 and 03 in order
 ```
 
-The notebooks can be run from the repository root or from `notebooks/`. If the processed files are missing, each notebook runs `src/prepare_data_final.py` itself (notebook 01 also rebuilds them when they were produced by an older version of the script). In Google Colab the notebooks clone this repository automatically.
+The notebooks can be run from the repository root or from `notebooks/`. If the processed files are missing, each notebook runs `src/prepare_data_final.py` itself (notebook 01 also rebuilds them when they were produced by an older version of the script). In Google Colab the notebooks clone this repository automatically. Notebooks 01 and 02 also download a few raw files into `data/raw/` (the Spijkervet files and the Natural Earth country polygons, used for checks and maps), so an internet connection is needed on the first run.
 
 ## Data sources
 
@@ -40,7 +49,7 @@ The notebooks can be run from the repository root or from `notebooks/`. If the p
 |---|---|---|---|
 | [Spijkervet/eurovision-dataset](https://github.com/Spijkervet/eurovision-dataset) | `votes.csv`, `contestants.csv`: Grand Finals 1957–2023 | latest GitHub release (tag `2023`) | 2026-11-18 |
 | [EurovisionAPI/dataset](https://github.com/EurovisionAPI/dataset) | Grand Finals 2024–2026 (jury and televote points per country, bpm and key of each song) | release tag `2026.6` (pinned as `EA_TAG` in the script) | 2026-11-18 |
-| [Natural Earth](https://www.naturalearthdata.com/) via [nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector) | 10m populated places (capitals), 10m admin-0 countries (polygons, sub-regions) | `master` branch, commit `ca96624` | 2026-11-18 |
+| [Natural Earth](https://www.naturalearthdata.com/) via [nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector) | 10m populated places (capitals), 10m admin-0 countries (polygons, sub-regions) | commit `ca96624` (2022-06-02, pinned as `NE_COMMIT` in the script) | 2026-11-18 |
 
 All sources are public. Natural Earth is public domain; check the licence of the two Eurovision datasets on their GitHub pages before redistributing the raw files.
 

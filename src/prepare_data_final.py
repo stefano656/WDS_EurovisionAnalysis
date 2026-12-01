@@ -57,7 +57,8 @@ for f in ["votes.csv", "contestants.csv"]:
     if not (RAW / f).exists():
         urllib.request.urlretrieve(BASE + f, RAW / f)
 
-NE_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+NE_COMMIT = "ca96624a56bd078437bca8184e78163e5039ad19"   # pin the Natural Earth version (commit of 2022-06-02)
+NE_BASE = f"https://raw.githubusercontent.com/nvkelso/natural-earth-vector/{NE_COMMIT}/geojson/"
 # Capital-city coordinates from Natural Earth 10m "populated places". Only features of class 'Admin-0 capital' are used.
 NE_FILE = RAW / "ne_10m_populated_places_simple.geojson"
 if not NE_FILE.exists():
@@ -197,7 +198,7 @@ BORDERS = shared_land_borders(GEOM)
 pd.DataFrame(sorted(tuple(sorted(p)) for p in BORDERS), columns=["country_a", "country_b"]
              ).to_csv(PROC / "borders_used.csv", index=False)
 
-# --- checks on pairs we can verify by hand (the guide asks for this)
+# --- checks on pairs we can verify by hand
 for a, b, expected in [("it", "fr", 1), ("it", "es", 0), ("se", "no", 1), ("fi", "se", 1), ("es", "pt", 1),
                        ("gr", "cy", 0), ("gb", "ie", 1), ("de", "fr", 1), ("dk", "se", 0), ("at", "hu", 1)]:
     assert (frozenset((a, b)) in BORDERS) == bool(expected), f"border check failed for {a}-{b} (expected {expected})"
