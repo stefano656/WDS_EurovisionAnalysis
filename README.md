@@ -15,12 +15,11 @@ WDS_EurovisionAnalysis/
 │   └── processed/    # analysis datasets built by src/prepare_data_final.py (committed)
 ├── figures/          # figures saved by the notebooks
 ├── notebooks/
-│   ├── 01_data_exploration.ipynb         # Week 1: data inspection and validation
-│   ├── 02_geographical_analysis.ipynb    # Week 2: geographical proximity and voting
+│   ├── 01_data_exploration.ipynb         # Data inspection and validation
+│   ├── 02_geographical_analysis.ipynb    # Geographical proximity and voting
 │   └── 03_event_analysis.ipynb           # Extension: scores after major political events
 ├── src/
 │   └── prepare_data_final.py             # downloads the sources and builds data/processed/
-├── archive/          # earlier drafts of the notebooks and the preparation script (not used)
 ├── requirements.txt
 └── README.md
 ```
@@ -54,8 +53,8 @@ All sources are public. Natural Earth is public domain; check the licence of the
 | `winners.csv` | The finalists with `place_final == 1` (72 rows: no contest in 2020, four joint winners in 1969) |
 | `capitals_used.csv`, `centroids_used.csv`, `borders_used.csv` | The coordinates and borders actually used, for auditing |
 | `new_editions_votes.csv`, `new_editions_finalists.csv` | The appended 2024–2026 finals, for auditing |
-| `week2_main_results.csv`, `week2_robustness_table.csv` | Main estimates and robustness table written by notebook 02 |
-| `event_analysis_summary.csv` | Summary of the event analyses written by notebook 03 |
+| `02_main_results.csv`, `02_robustness_table.csv` | Main estimates and robustness table written by notebook 02 |
+| `03_event_analysis_summary.csv` | Summary of the event analyses written by notebook 03 |
 
 ## Methodological decisions
 

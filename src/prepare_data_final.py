@@ -1,4 +1,4 @@
-"""Week 1 – build the analysis dataset: eligible voter->recipient pairs (finals only) with SEVERAL
+"""Build the analysis dataset: eligible voter->recipient pairs (finals only) with SEVERAL
 proximity measures, plus the winners/finalists tables for the winning-songs extension.
 
 Run from the repo root:  python src/prepare_data_final.py
